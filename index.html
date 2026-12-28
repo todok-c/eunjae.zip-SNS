@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CONE &amp; CUP · @eunjae.zip</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg: #f6f1e8;
+      --surface: #fffdf9;
+      --ink: #2c211b;
+      --muted: #786759;
+      --accent: #6b7f59;
+      --line: #e5dac9;
+    }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen">
+  <header class="sticky top-0 z-30 bg-[#fffdf9]/95 backdrop-blur border-b border-[#e5dac9]">
+    <div class="max-w-3xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
+      <button id="back-btn" type="button" onclick="goBack()" class="hidden text-xs font-semibold px-3 py-1.5 rounded-full bg-[#efe5d6] text-[#2c211b] hover:bg-[#e3d5c0] transition">
+        ← 뒤로가기
+      </button>
+      <div class="text-center flex-1">
+        <div class="text-[11px] tracking-[0.24em] font-bold text-[#6e5d50]">CONE &amp; CUP</div>
+        <div class="text-[10px] text-[#9c8c7d]">A little scoop of happiness · coneandcup.shop</div>
+      </div>
+      <button type="button" onclick="openAccount('eunjae.zip')" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-[#e9efe3] text-[#455836] hover:bg-[#dce6d2] transition">
+        @eunjae.zip
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 py-6 space-y-5">
+    <section class="bg-[#fffdf9] border border-[#e5dac9] rounded-3xl p-5 sm:p-6 shadow-sm">
+      <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5">
+        <button type="button" onclick="openStoryViewer()" class="relative shrink-0 group">
+          <div id="story-ring" class="w-24 h-24 rounded-full p-[3px] bg-gradient-to-tr from-[#6b7f59] via-[#c79a6b] to-[#edd0b0]">
+            <div class="w-full h-full rounded-full overflow-hidden border-2 border-[#fffdf9] bg-[#efe5d6] relative">
+              <img id="profile-avatar" src="" alt="프로필" class="w-full h-full object-cover" onerror="handleImgError(this)" />
+            </div>
+          </div>
+          <span class="block text-[10px] font-bold text-[#5d704c] mt-1">STORY</span>
+        </button>
+
+        <div class="flex-1 text-center sm:text-left space-y-3">
+          <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+            <h1 id="profile-handle" class="text-lg font-bold tracking-tight">@eunjae.zip</h1>
+          </div>
+
+          <div class="flex justify-center sm:justify-start gap-6 text-xs text-[#69594c]">
+            <span>게시물 <strong id="stat-posts" class="text-[#2c211b]">0</strong></span>
+            <span>팔로워 <strong id="stat-followers" class="text-[#2c211b]">0</strong></span>
+            <span>팔로잉 <strong id="stat-following" class="text-[#2c211b]">0</strong></span>
+          </div>
+
+          <div id="profile-name" class="text-base font-bold">조은재</div>
+
+          <div class="flex flex-wrap justify-center sm:justify-start gap-2 pt-1">
+            <button id="follow-btn" type="button" onclick="toggleFollow()" class="text-xs font-semibold px-4 py-1.5 rounded-full bg-[#6b7f59] text-white hover:bg-[#5b6d4b] transition">
+              팔로잉
+            </button>
+            <button type="button" onclick="copyProfileLink()" class="text-xs font-semibold px-4 py-1.5 rounded-full bg-[#efe5d6] text-[#2c211b] hover:bg-[#e3d5c0] transition">
+              프로필 공유
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-5 border-t border-[#efe6d8]">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-[11px] font-bold tracking-wider text-[#786759]">HIGHLIGHTS</span>
+          <span class="text-[11px] text-[#9e8e7f]">하이라이트 내 @언급으로 계정 이동</span>
+        </div>
+        <div id="highlights-strip" class="flex gap-4 overflow-x-auto no-scrollbar pb-1"></div>
+      </div>
+    </section>
+
+    <section class="bg-[#fffdf9] border border-[#e5dac9] rounded-3xl p-4 sm:p-5 shadow-sm">
+      <div class="flex items-center justify-between mb-3 px-1">
+        <span class="text-xs font-bold tracking-widest text-[#5d4f44]">POSTS</span>
+      </div>
+      <div id="posts-grid" class="grid grid-cols-3 gap-1.5 sm:gap-2.5"></div>
+    </section>
+
+    <footer class="bg-[#3a2d24] text-[#f5efe6] rounded-3xl p-6 text-xs space-y-3">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-3">
+        <div>
+          <div class="font-bold tracking-widest text-sm">CONE &amp; CUP GELATO</div>
+          <div class="text-[#d8c9b8]">A little scoop of happiness</div>
+        </div>
+        <div class="text-[#e9efe3] font-medium">coneandcup.shop</div>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-3 text-[#e3d7c8]">
+        <div>
+          <div class="text-[11px] text-[#b9a896] mb-1">HOURS</div>
+          <div>화–금 11:00 – 21:00 · 토–일 11:00 – 22:00</div>
+          <div>매주 월요일 정기휴무</div>
+        </div>
+        <div>
+          <div class="text-[11px] text-[#b9a896] mb-1">ASSETS</div>
+          <div>media_1798441268.png ~ media_1798441725.png</div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- 포스트 상세 모달 -->
+  <div id="post-modal" class="fixed inset-0 z-50 hidden bg-black/65 items-center justify-center p-4" onclick="if(event.target===this)closePostModal()">
+    <div class="w-full max-w-2xl bg-[#fffdf9] rounded-3xl overflow-hidden shadow-2xl grid md:grid-cols-2 border border-[#e5dac9]">
+      <div class="aspect-square md:aspect-auto bg-[#efe6d8] relative">
+        <img id="post-modal-img" src="" alt="" class="w-full h-full object-cover" onerror="handleImgError(this)" />
+      </div>
+      <div class="p-5 flex flex-col justify-between gap-4">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between border-b border-[#efe6d8] pb-3">
+            <span id="post-modal-author" class="font-bold text-sm"></span>
+            <button type="button" onclick="closePostModal()" class="text-xs px-2.5 py-1 rounded-full bg-[#efe6d8]">닫기</button>
+          </div>
+          <p id="post-modal-caption" class="text-xs sm:text-sm leading-relaxed"></p>
+          <div id="post-modal-comments" class="space-y-2 pt-2 border-t border-[#efe6d8] text-xs"></div>
+        </div>
+        <div class="flex items-center justify-between pt-3 border-t border-[#efe6d8]">
+          <button id="like-btn" type="button" onclick="toggleLike()" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-[#f5efe6] hover:bg-[#e9efe3] transition">
+            <span id="like-icon">♡</span> 좋아요 <span id="like-count">0</span>
+          </button>
+          <span id="post-modal-date" class="text-[11px] text-[#9e8e7f]"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 24h 스토리 뷰어 -->
+  <div id="story-modal" class="fixed inset-0 z-50 hidden bg-black/85 items-center justify-center p-4" onclick="if(event.target===this)closeStoryModal()">
+    <div class="w-full max-w-sm bg-[#1c1613] text-white rounded-3xl overflow-hidden border border-white/15 shadow-2xl">
+      <div id="story-bars" class="grid gap-1 p-2.5 pb-0"></div>
+      <div class="px-4 py-2.5 flex items-center justify-between text-xs">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded-full bg-[#6b7f59] text-[10px] font-semibold">24H STORY</span>
+          <span id="story-label" class="font-semibold"></span>
+        </div>
+        <button type="button" onclick="closeStoryModal()" class="px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25">닫기</button>
+      </div>
+      <div class="relative aspect-[3/4] bg-black">
+        <img id="story-img" src="" alt="" class="w-full h-full object-cover" onerror="handleImgError(this)" />
+        <button type="button" onclick="prevStory()" class="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/50 text-sm">‹</button>
+        <button type="button" onclick="nextStory()" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/50 text-sm">›</button>
+        <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent p-4">
+          <p id="story-caption" class="text-xs leading-relaxed"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 하이라이트 뷰어 (여기서만 @언급 클릭 이동 가능) -->
+  <div id="highlight-modal" class="fixed inset-0 z-50 hidden bg-black/85 items-center justify-center p-4" onclick="if(event.target===this)closeHighlightModal()">
+    <div class="w-full max-w-sm bg-[#1c1613] text-white rounded-3xl overflow-hidden border border-white/15 shadow-2xl">
+      <div id="hl-bars" class="grid gap-1 p-2.5 pb-0"></div>
+      <div class="px-4 py-2.5 flex items-center justify-between text-xs">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded-full bg-[#c79a6b] text-[#1c1613] text-[10px] font-bold">HIGHLIGHT</span>
+          <span id="hl-label" class="font-semibold"></span>
+        </div>
+        <button type="button" onclick="closeHighlightModal()" class="px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25">닫기</button>
+      </div>
+      <div class="relative aspect-[3/4] bg-black">
+        <img id="hl-img" src="" alt="" class="w-full h-full object-cover" onerror="handleImgError(this)" />
+        <button type="button" onclick="prevHighlight()" class="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/50 text-sm">‹</button>
+        <button type="button" onclick="nextHighlight()" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/50 text-sm">›</button>
+        <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent p-4 space-y-2.5">
+          <div id="hl-mentions" class="flex flex-wrap gap-1.5"></div>
+          <p id="hl-caption" class="text-xs leading-relaxed"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden px-4 py-2 rounded-full bg-[#2c211b] text-white text-xs shadow-lg"></div>
+
+  <script>
+    const IMG_1 = './media_1798441268.png';
+    const IMG_2 = './media_1798441393.png';
+    const IMG_3 = './media_1798441592.png';
+    const IMG_4 = './media_1798441680.png';
+    const IMG_5 = './media_1798441693.png';
+    const IMG_6 = './media_1798441725.png';
+
+    const ACCOUNTS = {
+      'eunjae.zip': {
+        name: '조은재',
+        avatar: IMG_4,
+        followers: '1,480',
+        following: '214',
+        stories: [
+          { label: '산책', img: IMG_1, caption: '출근 전 바람 쐬는 중.' },
+          { label: '시험기간', img: IMG_3, caption: '이거 끝나면 젤라또 한 통.' }
+        ],
+        highlights: [
+          { label: '19세 첫 염색', img: IMG_5, caption: '19세 고등학교 마지막 겨울방학 첫 염색한 날.', mentions: [] },
+          { label: '종강모임', img: IMG_2, caption: '오랜만에 다 모였네.🍻', mentions: ['@junkyung.h', '@siwon.p', '@seunghyun.o'] },
+          { label: '거울샷', img: IMG_4, caption: '오늘도 영업 중.', mentions: [] },
+          { label: '먹방', img: IMG_6, caption: '마감 전 한 그릇.', mentions: [] }
+        ],
+        posts: [
+          { img: IMG_1, date: '2026.12.20', likes: 284, caption: '골목 햇살이 좋아서 괜히 한 컷.', comments: [{ user: '한준경', text: '표정 왜 이렇게 설레냐' }] },
+          { img: IMG_2, date: '2026.12.18', likes: 412, caption: '오랜만에 다 모였네.🍻', comments: [{ user: '오승현', text: '두 번째 잔에 눈 풀림' }] },
+          { img: IMG_3, date: '2026.12.14', likes: 196, caption: '필기 끝내고 당 충전.', comments: [{ user: '박시원', text: '젤라또 내기 유효함' }] },
+          { img: IMG_4, date: '2026.12.10', likes: 358, caption: '앞치마 끈 정리 완료.', comments: [{ user: '한준경', text: '오늘도 영업 중이네' }] },
+          { img: IMG_5, date: '2026.11.29', likes: 305, caption: '19세 겨울방학 첫 염색 기록.', comments: [{ user: '박시원', text: '같이 갔던 날 ㅋㅋ' }] },
+          { img: IMG_6, date: '2026.11.22', likes: 271, caption: '혼밥도 야무지게.', comments: [{ user: '오승현', text: '내일은 2차 가자' }] }
+        ]
+      },
+      'junkyung.h': {
+        name: '한준경',
+        avatar: IMG_2,
+        followers: '612',
+        following: '189',
+        stories: [{ label: '여파', img: IMG_2, caption: '어제 여파 아직 남음.' }],
+        highlights: [{ label: '종강🍻', img: IMG_2, caption: '오랜만에 다 모였네.🍻', mentions: ['@eunjae.zip', '@siwon.p', '@seunghyun.o'] }],
+        posts: [{ img: IMG_2, date: '2026.12.18', likes: 148, caption: '모이면 결국 이 멤버.', comments: [{ user: '조은재', text: '넌 기본 스쿱만.' }] }]
+      },
+      'siwon.p': {
+        name: '박시원',
+        avatar: IMG_3,
+        followers: '734',
+        following: '240',
+        stories: [{ label: '기록', img: IMG_3, caption: '노트 정리 중.' }],
+        highlights: [{ label: '19세 염색', img: IMG_5, caption: '그날 사진 아직도 갖고 있음.', mentions: ['@eunjae.zip'] }],
+        posts: [{ img: IMG_5, date: '2026.11.29', likes: 172, caption: '첫 염색 기념샷.', comments: [{ user: '조은재', text: '흑역사 금지' }] }]
+      },
+      'seunghyun.o': {
+        name: '오승현',
+        avatar: IMG_6,
+        followers: '529',
+        following: '165',
+        stories: [{ label: '식사', img: IMG_6, caption: '1차 완료.' }],
+        highlights: [{ label: '먹방', img: IMG_6, caption: '다음엔 다 같이.', mentions: ['@junkyung.h', '@eunjae.zip'] }],
+        posts: [{ img: IMG_6, date: '2026.12.18', likes: 133, caption: '워밍업 끝.', comments: [] }]
+      }
+    };
+
+    let stack = ['eunjae.zip'];
+    let storyIdx = 0;
+    let hlIdx = 0;
+    let activePost = null;
+    const likes = {};
+    const following = {};
+
+    const cur = () => stack[stack.length - 1];
+
+    function handleImgError(img) {
+      if (img.dataset.fallbackApplied) return;
+      img.dataset.fallbackApplied = '1';
+      img.style.display = 'none';
+      const parent = img.parentElement;
+      if (parent && !parent.querySelector('.missing-img-note')) {
+        const note = document.createElement('div');
+        note.className = 'missing-img-note w-full h-full flex flex-col items-center justify-center p-2 text-center text-[10px] text-[#786759] bg-[#efe5d6]';
+        note.textContent = `파일 없음: ${img.getAttribute('src')}`;
+        parent.appendChild(note);
+      }
+    }
+
+    function setImg(img, src) {
+      img.dataset.fallbackApplied = '';
+      img.style.display = '';
+      const note = img.parentElement?.querySelector('.missing-img-note');
+      if (note) note.remove();
+      img.src = src;
+    }
+
+    function openAccount(handle) {
+      const id = handle.replace(/^@/, '');
+      if (!ACCOUNTS[id]) return;
+      if (cur() !== id) stack.push(id);
+      closeStoryModal();
+      closeHighlightModal();
+      closePostModal();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goBack() {
+      if (stack.length > 1) {
+        stack.pop();
+        render();
+      }
+    }
+
+    function render() {
+      const id = cur();
+      const acc = ACCOUNTS[id];
+      document.getElementById('back-btn').classList.toggle('hidden', stack.length <= 1);
+      document.getElementById('profile-handle').textContent = '@' + id;
+      document.getElementById('profile-name').textContent = acc.name;
+      document.getElementById('stat-posts').textContent = acc.posts.length;
+      document.getElementById('stat-followers').textContent = acc.followers;
+      document.getElementById('stat-following').textContent = acc.following;
+
+      setImg(document.getElementById('profile-avatar'), acc.avatar);
+
+      const ring = document.getElementById('story-ring');
+      ring.className = acc.stories.length
+        ? 'w-24 h-24 rounded-full p-[3px] bg-gradient-to-tr from-[#6b7f59] via-[#c79a6b] to-[#edd0b0]'
+        : 'w-24 h-24 rounded-full p-[3px] bg-[#dcd1c0]';
+
+      const followBtn = document.getElementById('follow-btn');
+      const isFollowing = following[id] !== false;
+      followBtn.textContent = isFollowing ? '팔로잉' : '팔로우';
+      followBtn.className = isFollowing
+        ? 'text-xs font-semibold px-4 py-1.5 rounded-full bg-[#efe5d6] text-[#2c211b] hover:bg-[#e3d5c0] transition'
+        : 'text-xs font-semibold px-4 py-1.5 rounded-full bg-[#6b7f59] text-white hover:bg-[#5b6d4b] transition';
+
+      document.getElementById('highlights-strip').innerHTML = acc.highlights.map((h, i) => `
+        <button type="button" onclick="openHighlightViewer(${i})" class="shrink-0 flex flex-col items-center gap-1.5 w-20 group">
+          <div class="w-16 h-16 rounded-full p-[2.5px] bg-[#dcd1c0] overflow-hidden relative group-hover:scale-105 transition">
+            <img src="${h.img}" alt="${h.label}" class="w-full h-full rounded-full object-cover border-2 border-[#fffdf9]" onerror="handleImgError(this)" />
+          </div>
+          <span class="text-[11px] text-[#5d4f44] truncate w-full text-center">${h.label}</span>
+        </button>
+      `).join('');
+
+      document.getElementById('posts-grid').innerHTML = acc.posts.map((p, i) => `
+        <button type="button" onclick="openPostModal(${i})" class="relative aspect-square bg-[#efe6d8] rounded-xl overflow-hidden group">
+          <img src="${p.img}" alt="" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="handleImgError(this)" />
+        </button>
+      `).join('');
+    }
+
+    function toggleFollow() {
+      const id = cur();
+      following[id] = following[id] === false ? true : false;
+      render();
+      showToast(following[id] !== false ? `@${id} 팔로잉 중` : `@${id} 팔로우 취소`);
+    }
+
+    function copyProfileLink() {
+      const text = `@${cur()} · coneandcup.shop`;
+      navigator.clipboard?.writeText(text).catch(() => {});
+      showToast('프로필 정보를 복사했어요.');
+    }
+
+    function openStoryViewer() {
+      const list = ACCOUNTS[cur()].stories;
+      if (!list.length) return;
+      storyIdx = 0;
+      renderStory();
+      const m = document.getElementById('story-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function renderStory() {
+      const list = ACCOUNTS[cur()].stories;
+      const s = list[storyIdx];
+      const bars = document.getElementById('story-bars');
+      bars.style.gridTemplateColumns = `repeat(${list.length}, minmax(0, 1fr))`;
+      bars.innerHTML = list.map((_, i) => `<div class="h-1 rounded-full ${i <= storyIdx ? 'bg-white' : 'bg-white/25'}"></div>`).join('');
+      document.getElementById('story-label').textContent = s.label;
+      setImg(document.getElementById('story-img'), s.img);
+      document.getElementById('story-caption').textContent = s.caption;
+    }
+
+    function prevStory() {
+      const len = ACCOUNTS[cur()].stories.length;
+      storyIdx = (storyIdx - 1 + len) % len;
+      renderStory();
+    }
+
+    function nextStory() {
+      const len = ACCOUNTS[cur()].stories.length;
+      storyIdx = (storyIdx + 1) % len;
+      renderStory();
+    }
+
+    function closeStoryModal() {
+      const m = document.getElementById('story-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function openHighlightViewer(idx) {
+      hlIdx = idx;
+      renderHighlight();
+      const m = document.getElementById('highlight-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function renderHighlight() {
+      const list = ACCOUNTS[cur()].highlights;
+      const h = list[hlIdx];
+      const bars = document.getElementById('hl-bars');
+      bars.style.gridTemplateColumns = `repeat(${list.length}, minmax(0, 1fr))`;
+      bars.innerHTML = list.map((_, i) => `<div class="h-1 rounded-full ${i <= hlIdx ? 'bg-white' : 'bg-white/25'}"></div>`).join('');
+      document.getElementById('hl-label').textContent = h.label;
+      setImg(document.getElementById('hl-img'), h.img);
+      document.getElementById('hl-caption').textContent = h.caption;
+      document.getElementById('hl-mentions').innerHTML = (h.mentions || []).map(tag =>
+        `<button type="button" onclick="openAccount('${tag}')" class="px-2.5 py-1 rounded-full bg-white text-[#1c1613] text-[11px] font-bold shadow hover:bg-[#e9efe3] transition">${tag} →</button>`
+      ).join('');
+    }
+
+    function prevHighlight() {
+      const len = ACCOUNTS[cur()].highlights.length;
+      hlIdx = (hlIdx - 1 + len) % len;
+      renderHighlight();
+    }
+
+    function nextHighlight() {
+      const len = ACCOUNTS[cur()].highlights.length;
+      hlIdx = (hlIdx + 1) % len;
+      renderHighlight();
+    }
+
+    function closeHighlightModal() {
+      const m = document.getElementById('highlight-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function openPostModal(idx) {
+      const id = cur();
+      const p = ACCOUNTS[id].posts[idx];
+      activePost = { key: `${id}-${idx}`, base: p.likes };
+      setImg(document.getElementById('post-modal-img'), p.img);
+      document.getElementById('post-modal-author').textContent = '@' + id;
+      document.getElementById('post-modal-caption').textContent = p.caption;
+      document.getElementById('post-modal-date').textContent = p.date;
+      document.getElementById('post-modal-comments').innerHTML = p.comments.map(c =>
+        `<div><span class="font-semibold mr-1.5">${c.user}</span><span class="text-[#5d4f44]">${c.text}</span></div>`
+      ).join('');
+      refreshLike();
+      const m = document.getElementById('post-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function toggleLike() {
+      if (!activePost) return;
+      likes[activePost.key] = !likes[activePost.key];
+      refreshLike();
+    }
+
+    function refreshLike() {
+      const on = !!likes[activePost.key];
+      document.getElementById('like-icon').textContent = on ? '♥' : '♡';
+      document.getElementById('like-count').textContent = activePost.base + (on ? 1 : 0);
+    }
+
+    function closePostModal() {
+      const m = document.getElementById('post-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 1800);
+    }
+
+    window.addEventListener('error', (e) => {
+      if (e.target && e.target.tagName === 'IMG') return;
+      const box = document.createElement('div');
+      box.className = 'fixed bottom-16 inset-x-4 z-[70] bg-red-900 text-white text-xs p-3 rounded-2xl shadow-lg';
+      box.textContent = `스크립트 오류: ${e.message || '알 수 없는 오류'}`;
+      document.body.appendChild(box);
+    });
+
+    render();
+  </script>
+</body>
+</html>
