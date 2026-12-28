@@ -44,9 +44,7 @@
       <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5">
         <button type="button" onclick="openStoryViewer()" class="relative shrink-0 group">
           <div id="story-ring" class="w-24 h-24 rounded-full p-[3px] bg-gradient-to-tr from-[#6b7f59] via-[#c79a6b] to-[#edd0b0]">
-            <div class="w-full h-full rounded-full overflow-hidden border-2 border-[#fffdf9] bg-[#efe5d6] relative">
-              <img id="profile-avatar" src="" alt="프로필" class="w-full h-full object-cover" onerror="handleImgError(this)" />
-            </div>
+            <div id="profile-avatar-wrap" class="w-full h-full rounded-full overflow-hidden border-2 border-[#fffdf9] bg-[#dbdfe4] flex items-center justify-center relative"></div>
           </div>
           <span class="block text-[10px] font-bold text-[#5d704c] mt-1">STORY</span>
         </button>
@@ -192,11 +190,12 @@
     const IMG_4 = './media_1798441680.png';
     const IMG_5 = './media_1798441693.png';
     const IMG_6 = './media_1798441725.png';
+    const DEFAULT_AVATAR_SVG = `<svg viewBox="0 0 120 120" class="w-full h-full" aria-hidden="true"><rect width="120" height="120" fill="#dbdfe4"/><circle cx="60" cy="46" r="21" fill="#ffffff"/><path d="M22 114c4-23 20-36 38-36s34 13 38 36" fill="#ffffff"/></svg>`;
 
     const ACCOUNTS = {
       'eunjae.zip': {
         name: '조은재',
-        avatar: IMG_4,
+        avatar: 'DEFAULT',
         followers: '1,480',
         following: '214',
         stories: [
@@ -206,16 +205,16 @@
         highlights: [
           { label: '19세 첫 염색', img: IMG_5, caption: '19세 고등학교 마지막 겨울방학 첫 염색한 날.', mentions: [] },
           { label: '종강모임', img: IMG_2, caption: '오랜만에 다 모였네.🍻', mentions: ['@junkyung.h', '@siwon.p', '@seunghyun.o'] },
-          { label: '거울샷', img: IMG_4, caption: '오늘도 영업 중.', mentions: [] },
-          { label: '먹방', img: IMG_6, caption: '마감 전 한 그릇.', mentions: [] }
+          { label: '거울샷', img: IMG_4, caption: '학교에서 친구가 찍어준 사진.', mentions: [] },
+          { label: '먹방', img: IMG_6, caption: '친구랑 같이 먹으러 간 음식점에서 친구가 찍어준 사진.', mentions: [] }
         ],
         posts: [
           { img: IMG_1, date: '2026.12.20', likes: 284, caption: '골목 햇살이 좋아서 괜히 한 컷.', comments: [{ user: '한준경', text: '표정 왜 이렇게 설레냐' }] },
-          { img: IMG_2, date: '2026.12.18', likes: 412, caption: '오랜만에 다 모였네.🍻', comments: [{ user: '오승현', text: '두 번째 잔에 눈 풀림' }] },
-          { img: IMG_3, date: '2026.12.14', likes: 196, caption: '필기 끝내고 당 충전.', comments: [{ user: '박시원', text: '젤라또 내기 유효함' }] },
-          { img: IMG_4, date: '2026.12.10', likes: 358, caption: '앞치마 끈 정리 완료.', comments: [{ user: '한준경', text: '오늘도 영업 중이네' }] },
-          { img: IMG_5, date: '2026.11.29', likes: 305, caption: '19세 겨울방학 첫 염색 기록.', comments: [{ user: '박시원', text: '같이 갔던 날 ㅋㅋ' }] },
-          { img: IMG_6, date: '2026.11.22', likes: 271, caption: '혼밥도 야무지게.', comments: [{ user: '오승현', text: '내일은 2차 가자' }] }
+          { img: IMG_2, date: '2024.06.31', likes: 412, caption: '오랜만에 다 모였네.🍻', comments: [{ user: '오승현', text: '두 번째 잔에 눈 풀림' }] },
+          { img: IMG_3, date: '2026.11.22', likes: 196, caption: '필기 끝내고 당 충전.', comments: [{ user: '박시원', text: '젤라또 내기 유효함' }] },
+          { img: IMG_4, date: '2026.12.10', likes: 358, caption: '학교에서 친구가 찍어준 사진.', comments: [{ user: '한준경', text: '오늘도 영업 중이네' }] },
+          { img: IMG_5, date: '2024.12.28', likes: 305, caption: '19세 겨울방학 첫 염색 기록.', comments: [{ user: '박시원', text: '같이 갔던 날 ㅋㅋ' }] },
+          { img: IMG_6, date: '2026.11.22', likes: 271, caption: '친구랑 같이 먹으러 간 음식점에서 친구가 찍어준 사진.', comments: [{ user: '오승현', text: '내일은 2차 가자' }] }
         ]
       },
       'junkyung.h': {
@@ -225,7 +224,7 @@
         following: '189',
         stories: [{ label: '여파', img: IMG_2, caption: '어제 여파 아직 남음.' }],
         highlights: [{ label: '종강🍻', img: IMG_2, caption: '오랜만에 다 모였네.🍻', mentions: ['@eunjae.zip', '@siwon.p', '@seunghyun.o'] }],
-        posts: [{ img: IMG_2, date: '2026.12.18', likes: 148, caption: '모이면 결국 이 멤버.', comments: [{ user: '조은재', text: '넌 기본 스쿱만.' }] }]
+        posts: [{ img: IMG_2, date: '2024.06.31', likes: 148, caption: '모이면 결국 이 멤버.', comments: [{ user: '조은재', text: '다음엔 끝까지 남는다 진짜' }] }]
       },
       'siwon.p': {
         name: '박시원',
@@ -305,7 +304,13 @@
       document.getElementById('stat-followers').textContent = acc.followers;
       document.getElementById('stat-following').textContent = acc.following;
 
-      setImg(document.getElementById('profile-avatar'), acc.avatar);
+      const avatarWrap = document.getElementById('profile-avatar-wrap');
+      if (acc.avatar === 'DEFAULT') {
+        avatarWrap.innerHTML = DEFAULT_AVATAR_SVG;
+      } else {
+        avatarWrap.innerHTML = `<img id="profile-avatar" src="" alt="프로필" class="w-full h-full object-cover" onerror="handleImgError(this)" />`;
+        setImg(document.getElementById('profile-avatar'), acc.avatar);
+      }
 
       const ring = document.getElementById('story-ring');
       ring.className = acc.stories.length
